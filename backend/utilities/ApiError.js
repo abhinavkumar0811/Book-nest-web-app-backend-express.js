@@ -21,4 +21,4 @@ class ApiError extends Error{
 
  // for debugging use stack - not implimented 
  
- export default {ApiError}
+ export default ApiError
