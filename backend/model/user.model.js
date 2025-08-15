@@ -24,7 +24,7 @@ const userSchema = new mongoose.Schema(
             type: String,
             required: true
         },
-        dataOfBirth:{
+        dateOfBirth:{
             type: Date,
         },
         phoneNo: {
@@ -35,17 +35,12 @@ const userSchema = new mongoose.Schema(
             type: String,
             min: [6, 'please Enter password greater then 6 digit'],
             required: true
-
         },
         avatar:{
             type: String
         },
         resume:{
             type: String
-        },
-            otp: {
-            type: Number,
-            default: 0
         },
         verify: {
             type: Boolean,
@@ -58,7 +53,12 @@ const userSchema = new mongoose.Schema(
         refreshToken: {
             type: String,
             default: null
+        },
+        otp:{
+            type: String,
+            default: null
         }
+       
     
     },
      {timestamps: true})
@@ -68,7 +68,7 @@ userSchema.pre('save', async function (next) {
     
     try {
         
-        if(this.password.isModified('password')){
+        if(this.isModified('password')){
             
             const salt = await bcrypt.genSalt(10) // algo - procees 10 round
             this.password =  await bcrypt.hash(this.password , salt)
@@ -81,13 +81,13 @@ userSchema.pre('save', async function (next) {
 });
 
 //  method for compare the password 
-userSchema.methods.isComparePassword = async (password) => {
+userSchema.methods.isComparePassword = async function (password){
     
     return await bcrypt.compare(password, this.password)
 }
 
 // method for generating access token 
-userSchema.methods.generateAcceesToken = async () => {
+userSchema.methods.generateAcceesToken = async function() {
     
    return jwt.sign(
         {
@@ -103,7 +103,7 @@ userSchema.methods.generateAcceesToken = async () => {
 }
 
 //  method for generating refresh token 
-userSchema.methods.generateRefreshToken = async () => {
+userSchema.methods.generateRefreshToken = async function(){
 
     return jwt.sign(
         {
@@ -123,3 +123,6 @@ const User = new mongoose.model('User', userSchema)
 
 export {User}
 
+
+
+// test - ok

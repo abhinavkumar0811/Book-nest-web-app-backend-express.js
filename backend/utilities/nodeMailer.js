@@ -5,9 +5,11 @@ const transporter = nodemailer.createTransport({
 
     service: 'gmail',
     auth:{
-        user: process.env.APP_GMAIL,
-        pass: process.env.APP_PASS
+        user: 'xman38111@gmail.com',
+        pass:'cofw rqvx fstc rcjv'
     },
+ 
+
 
 })
 
@@ -25,7 +27,7 @@ const sendMail = async (to, subject, text) => {
 
         const mail = await transporter.sendMail(mailOptions)
           if(mail){
-              console.log(`Mail successfully send to the user :: ${mail.response}`)
+              console.log(`Email successfully send to the user :: ${mail.response}`)
           }
 
           return mail;

@@ -1,24 +1,33 @@
-// custom class for error handling
-class ApiError extends Error{
-    
+// custum error handling class 
+export class ApiErrors extends Error{
+
     constructor(
         statusCode,
-        message= 'Something went wrong',
-        error = [],
-        stack = "" // for debuging
-
+        message='something went wrong',
+        errors = [],
+        stack = ""
     ){
         super(message)
         this.statusCode = statusCode,
         this.message = message,
+        this.errors = errors,
+        this.stack = stack
         this.data = null,
-        this.error = error,
-        this.stack = stack,
         this.success = false
-
     }
+
+    // toJSON(){
+        
+    //     return{
+    //         statusCode: this.statusCode,
+    //         message: this.message,
+    //         Error: this.errors,
+    //         Data: null,
+    //         Succes: this.success
+    //     }
+    // }
+
+   
+   
 }
 
- // for debugging use stack - not implimented 
- 
- export default ApiError

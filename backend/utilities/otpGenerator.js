@@ -1,13 +1,15 @@
-import optGenerator from 'otp-generator'
+import optGenerator from "otp-generator";
 
 
-const otp = optGenerator.generate(4,
-    {
-        specialChars: false,
-        upperCaseAlphabets: false,
-        lowerCaseAlphabets: false,
-    }
-)
-// console.log('otp generated ::', otp)
+const otp = () => {
+  return optGenerator.generate(4, {
+    upperCaseAlphabets: false,
+    lowerCaseAlphabets: false,
+    specialChars: false,
+  });
+};
 
-export {otp}
+// const result = otp()
+// console.log(result)
+
+export { otp };
